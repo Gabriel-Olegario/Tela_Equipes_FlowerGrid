@@ -1,0 +1,603 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar da esquerda */
+.sidebar {
+    width: 60px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #0F172A 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 15px 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    margin-top: 0;
+    z-index: 3;
+}
+
+/* Cabeçalho da sidebar (logo) */
+.sidebar-header {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid hsla(0, 0%, 100%, 0.1);
+    display: flex;
+    justify-content: center;
+    background: #030712;
+    position: relative;
+    z-index: 3;
+}
+
+/* Logo da sidebar */
+.logo {
+    width: 35px;
+    height: 35px;
+    background: transparent;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: white;
+    position: relative;
+    z-index: 4;
+}
+
+/* Menu de navegação da sidebar */
+.nav-menu {
+    list-style: none;
+    padding: 20px 0;
+    flex: 1;
+}
+
+/* Item do menu da sidebar */
+.nav-item {
+    margin-bottom: 5px;
+}
+
+/* Link do menu da sidebar */
+.nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 8px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    margin: 0 8px 4px 8px;
+    font-size: 9px;
+}
+
+/* Hover do link do menu da sidebar */
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Link ativo do menu da sidebar */
+.nav-link.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Ícones do menu da sidebar */
+.nav-link i,
+.nav-link svg {
+    margin-bottom: 4px;
+    width: 18px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* SVG do menu da sidebar */
+.nav-link svg {
+    width: 18px;
+    height: 18px;
+    color: currentColor;
+}
+
+/* Texto do menu da sidebar */
+.nav-link span {
+    font-size: 8px;
+    text-align: center;
+    line-height: 1.1;
+}
+
+/* Rodapé da sidebar (ajuda) */
+.sidebar-footer {
+    padding: 15px 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+}
+
+/* Conteúdo principal à direita */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    padding-top: 70px;}
+
+/* Cabeçalho superior (header/topo) */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 70px;
+    background: linear-gradient(135deg, #030712 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 2;
+}
+
+/* Logo no header */
+.header-left .logo {
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+}
+
+/* Centro do header (barra de pesquisa) */
+.header-center {
+    flex: 1;
+    max-width: 500px;
+    margin: 0 40px;
+}
+
+/* Barra de pesquisa */
+.search-bar {
+    position: relative;
+    width: 100%;
+}
+
+/* Input da barra de pesquisa */
+.search-bar input {
+    width: 100%;
+    padding: 12px 45px 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background-color: white;
+    color: #333;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Placeholder do input de pesquisa */
+.search-bar input::placeholder {
+    color: #9ca3af;
+}
+
+/* Foco no input de pesquisa */
+.search-bar input:focus {
+    background-color: white;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+/* Ícone de pesquisa */
+.search-bar i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+}
+
+/* Área à direita do header (avatar, controles) */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Avatar do usuário */
+.profile-avatar {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Indicador de status do avatar */
+.status-dot {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    background-color: #4ade80;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+/* Controles de janela (min/max/fechar) */
+.window-controls {
+    display: flex;
+    gap: 8px;
+}
+
+/* Botão dos controles de janela */
+.window-btn {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hover dos botões de janela */
+.window-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* Hover do botão fechar */
+.window-btn.close:hover {
+    background-color: #ef4444;
+}
+
+/* Área de conteúdo principal */
+.content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+/* Cabeçalho do conteúdo (título e ações) */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* Ações do cabeçalho do conteúdo */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Menu de opções (três pontos) */
+.ellipsis-menu {
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+/* Hover do menu de opções */
+.ellipsis-menu:hover {
+    background-color: #f3f4f6;
+    color: #6b7280;
+}
+
+/* Título principal da página */
+.content-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+/* Botão de criar/entrar em equipe */
+.create-team-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: white;
+    color: #333;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover do botão de equipe */
+.create-team-btn:hover {
+    border-color: #d1d5db;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+/* Ícone do botão de equipe */
+.create-team-btn i {
+    color: #6b7280;
+    font-size: 16px;
+}
+
+/* Seção de cards */
+.section {
+    margin-bottom: 30px;
+}
+
+/* Cabeçalho da seção */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    cursor: pointer;
+    border-bottom: 2px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+/* Hover do cabeçalho da seção */
+.section-header:hover {
+    border-bottom-color: #667eea;
+}
+
+/* Título da seção */
+.section-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+/* Ícone do cabeçalho da seção */
+.section-header i {
+    color: #667eea;
+    transition: transform 0.3s ease;
+}
+
+/* Ícone da seção recolhida */
+.section-header.collapsed i {
+    transform: rotate(-90deg);
+}
+
+/* Conteúdo da seção */
+.section-content {
+    padding: 20px 0;
+    transition: all 0.3s ease;
+}
+
+/* Conteúdo da seção recolhida */
+.section-content.collapsed {
+    display: none;
+}
+
+/* Cards Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Card */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-color: #667eea;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.card-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.card-avatar.green { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+.card-avatar.red { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+.card-avatar.purple { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+.card-avatar.pink { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); }
+.card-avatar.blue { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+.card-avatar.light-blue { background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); }
+.card-avatar.teal { background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); }
+.card-avatar.dark-gray { background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%); }
+.card-avatar.orange { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); }
+.card-avatar.brown { background: linear-gradient(135deg, #a16207 0%, #92400e 100%); }
+.card-avatar.dark-red { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+
+.card-title {
+    flex: 1;
+    font-weight: 500;
+    color: #1a1a2e;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.card-menu {
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.card-menu:hover {
+    background-color: #f3f4f6;
+    color: #667eea;
+}
+
+.card-footer {
+    display: flex;
+    gap: 15px;
+    color: #9ca3af;
+}
+
+.card-footer i,
+.card-footer svg {
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card-footer i:hover,
+.card-footer svg:hover {
+    color: #667eea;
+    transform: scale(1.1);
+}
+
+.card-footer svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 60px;
+    }
+    
+    .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        padding: 15px;
+    }
+    
+    .nav-menu {
+        display: flex;
+        flex-direction: row;
+        padding: 0;
+        margin: 0 20px;
+    }
+    
+    .nav-item {
+        margin-bottom: 0;
+        margin-right: 10px;
+    }
+    
+    .nav-link {
+        flex-direction: column;
+        padding: 8px 12px;
+        border-radius: 8px;
+        margin-right: 0;
+        font-size: 12px;
+    }
+    
+    .nav-link i {
+        margin-right: 0;
+        margin-bottom: 4px;
+    }
+    
+    .sidebar-footer {
+        border-top: none;
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0 0 0 20px;
+    }
+    
+    .header {
+        padding: 0 20px;
+    }
+    
+    .header-center {
+        margin: 0 20px;
+    }
+    
+    .content {
+        padding: 20px;
+    }
+    
+    .content-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        padding: 10px;
+    }
+    
+    .nav-menu {
+        margin: 0 10px;
+    }
+    
+    .nav-link {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+    
+    .header {
+        padding: 0 15px;
+    }
+    
+    .header-center {
+        margin: 0 15px;
+    }
+    
+    .content {
+        padding: 15px;
+    }
+    
+    .content-header h1 {
+        font-size: 24px;
+    }
+} 
